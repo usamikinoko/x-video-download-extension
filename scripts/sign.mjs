@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENV_FILE = path.join(ROOT, '.env');
+const SIGNED_DIR = path.join(ROOT, 'build', 'signed');
 
 function loadEnv() {
   if (!fs.existsSync(ENV_FILE)) return;
@@ -13,6 +14,25 @@ function loadEnv() {
     if (!match || process.env[match[1]] != null) continue;
     process.env[match[1]] = match[2].replace(/^(['"])(.*)\1$/, '$2');
   }
+}
+
+function keepLatestSigned() {
+  const files = fs
+    .readdirSync(SIGNED_DIR)
+    .filter((name) => name.endsWith('.xpi'))
+    .map((name) => path.join(SIGNED_DIR, name))
+    .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+  if (!files.length) return;
+  const version = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).version;
+  const target = path.join(SIGNED_DIR, `x-video-downloader-signed-${version}.xpi`);
+  if (path.resolve(files[0]) !== path.resolve(target)) {
+    fs.rmSync(target, { force: true });
+    fs.renameSync(files[0], target);
+  }
+  for (const file of files) {
+    if (path.resolve(file) !== path.resolve(target)) fs.rmSync(file, { force: true });
+  }
+  console.log(`签名包：${path.relative(ROOT, target)}`);
 }
 
 loadEnv();
@@ -33,4 +53,5 @@ const result = spawnSync(
   { cwd: ROOT, stdio: 'inherit', shell: true }
 );
 
-process.exit(result.status ?? 1);
+if (result.status !== 0) process.exit(result.status ?? 1);
+keepLatestSigned();

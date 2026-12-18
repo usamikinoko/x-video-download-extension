@@ -6,6 +6,11 @@
 
 ![弹窗预览（浅色）](docs/preview.png)
 
+## v2.1.1 更新
+
+- 插件作者署名统一为 **hypokinoko**，扩展 ID 改为 `x-video-downloader@hypokinoko.github.io`（AMO 重新提交审核）。
+- `npm run sign:firefox` 会将签名包整理为固定文件名 `build/signed/x-video-downloader-signed-{版本号}.xpi`，并清理旧的签名产物。
+
 ## v2.1.0 升级亮点
 
 - **平面化视觉**：去除渐变与投影，改用纯色块、1px 描边与更轻的圆角；进度条、按钮、卡片、开关全部平面化，浅色 / 深色主题同步调整。
@@ -89,7 +94,7 @@ Firefox 正式版（标准版）在编译期就写死了「必须签名」校验
 
 1. 安装 [Firefox Developer Edition](https://www.mozilla.org/firefox/developer/) 或 Nightly。
 2. 地址栏打开 `about:config`，搜索 `xpinstall.signatures.required`，双击设为 `false`。
-3. 打开 `about:addons` → 右上角齿轮 → **从文件安装附加组件…** → 选择 `build/x-video-downloader.xpi`。
+3. 打开 `about:addons` → 右上角齿轮 → **从文件安装附加组件…** → 选择 `build/x-video-downloader.xpi`（未签名包，仅 Developer Edition / Nightly 可装；正式版请看方式 B）。
 4. 安装后扩展、设置和下载记录都会持久保留，重启浏览器无需重新加载。
 
 **方式 B：继续使用现有 Firefox 正式版（需 Mozilla 签名）**
@@ -110,7 +115,8 @@ WEB_EXT_API_SECRET=xxxxxxxxxxxxxxxx
 npm run sign:firefox
 ```
 
-4. 签名后的 `.xpi` 会输出到 `build/signed/`（文件名形如 `683c86a8a605444db939-2.1.0.xpi`，前缀为扩展 ID 的摘要），在 `about:addons` → 右上角齿轮 →「从文件安装附加组件…」选择它即可。
+4. 签名包输出为 `build/signed/x-video-downloader-signed-{版本号}.xpi`（当前为 `x-video-downloader-signed-2.1.1.xpi`），在 `about:addons` → 右上角齿轮 →「从文件安装附加组件…」选择**它**即可。
+   - 注意：`build/x-video-downloader.xpi` 是未签名包，正式版安装会被拦截；签名包只认 `build/signed/` 里的那个文件。
 5. 之后重启浏览器会一直保留，设置也随扩展持久保存；以后改代码后需递增 `manifest.json` 的 `version` 再签一次，用新的签名包覆盖安装。
 
 > 临时载入（`about:debugging` → 临时载入附加组件）仅适合开发调试，重启浏览器后会被移除。
@@ -170,7 +176,7 @@ npm run sign:firefox
 npm test                      # 单元测试（解析、兜底、进度事件、文件名、设置、错误映射等 22 项）
 npm run build                 # 重新生成图标 + build/（unpacked、.xpi、Chrome zip）
 npm run lint:firefox          # 用 web-ext 校验 Firefox 兼容性（0 error）
-npm run sign:firefox          # 读取 .env 中的 AMO 凭据，签名产物输出到 build/signed/
+npm run sign:firefox          # 读取 .env 中的 AMO 凭据，输出 build/signed/x-video-downloader-signed-{版本号}.xpi
 npm run e2e:chrome            # Chrome 真实加载扩展的端到端测试（31 项）
 npm run e2e:firefox           # Firefox（Marionette）临时安装 xpi 的端到端测试（17 项）
 npm run e2e                   # 依次运行两端 E2E

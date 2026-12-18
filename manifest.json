@@ -2,10 +2,17 @@
   "manifest_version": 3,
   "name": "X Video Downloader",
   "short_name": "X Video",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "下载 X（Twitter）视频与 GIF：自动识别当前推文、选择清晰度、后台下载并实时显示进度。",
+  "author": "hypokinoko",
   "minimum_chrome_version": "121",
-  "permissions": ["storage", "downloads", "contextMenus", "activeTab", "clipboardRead"],
+  "permissions": [
+    "storage",
+    "downloads",
+    "contextMenus",
+    "activeTab",
+    "clipboardRead"
+  ],
   "host_permissions": [
     "https://api.fxtwitter.com/*",
     "https://api.vxtwitter.com/*",
@@ -18,7 +25,9 @@
   ],
   "background": {
     "service_worker": "src/background.js",
-    "scripts": ["src/background.js"],
+    "scripts": [
+      "src/background.js"
+    ],
     "type": "module"
   },
   "action": {
@@ -52,10 +61,12 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "x-video-downloader@usamikinoko.github.io",
+      "id": "x-video-downloader@hypokinoko.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }

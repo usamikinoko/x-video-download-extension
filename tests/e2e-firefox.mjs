@@ -233,12 +233,12 @@ try {
   await client.send('WebDriver:SetTimeouts', { script: 30000 });
 
   const installed = unwrap(await client.send('Addon:Install', { path: XPI, temporary: true }));
-  check('Firefox 临时安装 xpi 成功', installed === 'x-video-downloader@usamikinoko.github.io', String(installed));
+  check('Firefox 临时安装 xpi 成功', installed === 'x-video-downloader@hypokinoko.github.io', String(installed));
 
   await client.send('Marionette:SetContext', { value: 'chrome' });
   const uuid = unwrap(
     await client.send('WebDriver:ExecuteScript', {
-      script: 'return WebExtensionPolicy.getByID("x-video-downloader@usamikinoko.github.io").mozExtensionHostname;',
+      script: 'return WebExtensionPolicy.getByID("x-video-downloader@hypokinoko.github.io").mozExtensionHostname;',
       args: []
     })
   );
