@@ -223,7 +223,7 @@ try {
   bg = await CDP.connect(bgInfo.webSocketDebuggerUrl, 'background');
   await bg.send('Runtime.enable');
   const manifest = await evaluate(bg, 'chrome.runtime.getManifest()');
-  check('Manifest 加载成功（MV3 / v' + manifest.version + '）', manifest.manifest_version === 3 && manifest.version === '2.1.0');
+  check('Manifest 加载成功（MV3 / v' + manifest.version + '）', manifest.manifest_version === 3 && manifest.version === '0.1.0');
 
   async function openPage(url, width, height) {
     const created = await browser.send('Target.createTarget', { url });
@@ -578,7 +578,7 @@ try {
       bg: getComputedStyle(document.body).backgroundColor
     })`
   );
-  check('设置页渲染正常（默认值 + 预览 + 权限状态 + 历史统计）', optInfo.version === 'v2.1.0' && optInfo.qualityChecked === '最佳' && optInfo.namePreview.includes('x-downloads'), JSON.stringify(optInfo));
+  check('设置页渲染正常（默认值 + 预览 + 权限状态 + 历史统计）', optInfo.version === 'v' + manifest.version && optInfo.qualityChecked === '最佳' && optInfo.namePreview.includes('x-downloads'), JSON.stringify(optInfo));
   check('设置页显示 2 条下载记录（已完成 + 已取消）', /已保存 2 条下载记录/.test(optInfo.historyText), optInfo.historyText);
   const optHeight = await evaluate(options, 'document.documentElement.scrollHeight');
   await setViewport(options, 980, Math.min(1500, Math.max(700, optHeight)));

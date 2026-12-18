@@ -407,7 +407,7 @@ try {
       bg: getComputedStyle(document.body).backgroundColor
     };
   `);
-  check('设置页渲染正常（默认值 / 历史 / 权限）', opt.version === 'v2.1.0' && opt.quality === '最佳' && /已保存 1 条下载记录/.test(opt.historyText), JSON.stringify(opt));
+  check('设置页渲染正常（默认值 / 历史 / 权限）', opt.version === 'v0.1.0' && opt.quality === '最佳' && /已保存 1 条下载记录/.test(opt.historyText), JSON.stringify(opt));
   await client.send('WebDriver:SetWindowRect', { width: 980, height: 920 });
   await sleep(300);
   await screenshot('14-firefox-options-light.png');

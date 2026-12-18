@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "X Video Downloader",
   "short_name": "X Video",
-  "version": "2.1.1",
+  "version": "0.1.0",
   "description": "下载 X（Twitter）视频与 GIF：自动识别当前推文、选择清晰度、后台下载并实时显示进度。",
   "author": "hypokinoko",
   "minimum_chrome_version": "121",
