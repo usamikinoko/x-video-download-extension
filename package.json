@@ -1,0 +1,17 @@
+{
+  "name": "x-video-downloader",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "X Video Downloader browser extension (Chrome / Firefox, Manifest V3)",
+  "scripts": {
+    "test": "node --test tests/test.mjs",
+    "icons": "python scripts/make_icons.py",
+    "build": "python scripts/make_icons.py && python scripts/package.py",
+    "lint:firefox": "npx --yes web-ext lint --source-dir build/unpacked",
+    "sign:firefox": "node scripts/sign.mjs",
+    "e2e:chrome": "node tests/e2e-chrome.mjs",
+    "e2e:firefox": "node tests/e2e-firefox.mjs",
+    "e2e": "node tests/e2e-chrome.mjs && node tests/e2e-firefox.mjs"
+  }
+}

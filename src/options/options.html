@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Video Downloader · 设置</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <rect x="1" y="1" width="30" height="30" rx="8" fill="#1a8cd8" />
+              <path d="M9.6 9.4l12.8 8.2M22.4 9.4L9.6 17.6" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" />
+              <path d="M16 17.4v5.4m0 0l-3-3m3 3l3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h1>X Video Downloader</h1>
+        </div>
+        <span class="version" id="version">v2.1.0</span>
+      </header>
+
+      <main class="sections">
+        <section class="card">
+          <h2 class="section-title">下载</h2>
+
+          <div class="row">
+            <span class="label" id="quality-label">默认清晰度</span>
+            <div class="segmented" id="quality-seg" role="radiogroup" aria-labelledby="quality-label">
+              <button type="button" role="radio" data-value="0" data-tip="默认选中不高于该上限的最高画质">最佳</button>
+              <button type="button" role="radio" data-value="1080" data-tip="默认选中不高于该上限的最高画质">1080p</button>
+              <button type="button" role="radio" data-value="720" data-tip="默认选中不高于该上限的最高画质">720p</button>
+              <button type="button" role="radio" data-value="480" data-tip="默认选中不高于该上限的最高画质">480p</button>
+              <button type="button" role="radio" data-value="360" data-tip="默认选中不高于该上限的最高画质">360p</button>
+            </div>
+          </div>
+
+          <div class="row col">
+            <span class="label" id="name-label">文件名格式</span>
+            <div class="name-styles" id="name-styles" role="radiogroup" aria-labelledby="name-label">
+              <button type="button" class="name-style" role="radio" data-value="title" data-tip="清晰度自动追加在末尾；多视频推文追加 _1 / _2 序号">
+                <strong>作者_推文_清晰度</strong>
+                <code>x_user_123456…_720p.mp4</code>
+              </button>
+              <button type="button" class="name-style" role="radio" data-value="id" data-tip="清晰度自动追加在末尾；多视频推文追加 _1 / _2 序号">
+                <strong>推文_清晰度</strong>
+                <code>x_123456…_720p.mp4</code>
+              </button>
+              <button type="button" class="name-style" role="radio" data-value="stamp" data-tip="清晰度自动追加在末尾；多视频推文追加 _1 / _2 序号">
+                <strong>时间戳</strong>
+                <code>x-video_261217…_720p.mp4</code>
+              </button>
+            </div>
+            <div class="path-preview">
+              <span class="path-label">保存路径</span>
+              <code id="name-preview">下载 / x-downloads / …</code>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="label" for="subdir">保存子文件夹</label>
+            <div class="input-affix">
+              <span>下载 /</span>
+              <input
+                id="subdir"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                maxlength="64"
+                aria-label="保存子文件夹"
+                data-tip="相对于浏览器默认下载目录，支持多级目录，如 videos/x"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="label" for="saveAs">下载前询问保存位置</label>
+            <label class="switch" data-tip="每次下载弹出系统保存对话框，可临时指定任意目录">
+              <input id="saveAs" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">行为与外观</h2>
+
+          <div class="row">
+            <label class="label" for="autoAnalyze">自动识别当前推文</label>
+            <label class="switch" data-tip="在 X 推文页面打开弹窗时自动填入链接并解析">
+              <input id="autoAnalyze" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <span class="label" id="theme-label">主题</span>
+            <div class="segmented" id="theme-seg" role="radiogroup" aria-labelledby="theme-label">
+              <button type="button" role="radio" data-value="system" data-tip="跟随系统深浅色外观">跟随系统</button>
+              <button type="button" role="radio" data-value="light" data-tip="始终使用浅色外观">浅色</button>
+              <button type="button" role="radio" data-value="dark" data-tip="始终使用深色外观">深色</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">权限与数据</h2>
+
+          <div class="row">
+            <span class="label">站点访问权限</span>
+            <div class="row-actions">
+              <span id="perm-text" class="status">检查中…</span>
+              <button id="grant-perm" class="btn primary sm" type="button" data-tip="授权访问 X、解析接口与视频 CDN" hidden>授权</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="label">下载记录</span>
+            <div class="row-actions">
+              <span id="history-text" class="status">暂无记录</span>
+              <button id="clear-history" class="btn ghost sm" type="button" data-tip="清空本地保存的全部下载记录">清空</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

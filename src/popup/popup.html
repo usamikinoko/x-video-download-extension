@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Video Downloader</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-clip" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M10 9.2l4.6 2.8L10 14.8z" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+        <path d="M21 3v6h-6" />
+      </symbol>
+    </svg>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <rect x="1" y="1" width="30" height="30" rx="8" fill="#1a8cd8" />
+              <path d="M9.6 9.4l12.8 8.2M22.4 9.4L9.6 17.6" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" />
+              <path d="M16 17.4v5.4m0 0l-3-3m3 3l3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h1>X Video Downloader</h1>
+        </div>
+        <button id="settings" class="icon-btn" type="button" aria-label="设置" data-tip="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="12" r="2" />
+            <circle cx="17" cy="17" r="2" />
+          </svg>
+        </button>
+      </header>
+
+      <div id="perm-banner" class="banner" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 9v4M12 17h.01" />
+          <path d="M10.3 3.9L1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+        </svg>
+        <strong class="banner-title">需要站点访问权限</strong>
+        <button id="grant-perm" class="btn ghost sm" type="button" data-tip="授权访问 X、解析接口与视频 CDN">授权</button>
+      </div>
+
+      <form id="form" class="composer" autocomplete="off">
+        <div class="field" id="field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2" />
+            <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" />
+          </svg>
+          <input id="url" type="text" inputmode="url" spellcheck="false" placeholder="粘贴 X 推文链接…" aria-label="推文链接" />
+          <button id="clear" class="field-btn" type="button" aria-label="清空" data-tip="清空输入" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <button id="paste" class="field-btn" type="button" aria-label="粘贴剪贴板" data-tip="粘贴剪贴板并解析">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="3" width="8" height="4" rx="1" />
+              <path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2" />
+            </svg>
+          </button>
+        </div>
+        <button id="resolve" class="btn primary resolve-btn" type="submit" data-tip="支持推文链接、分享文本、纯数字 ID、t.co 短链与视频直链">
+          <span class="btn-label">解析</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <main id="views">
+        <section id="view-idle" class="view idle">
+          <div class="idle-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M12 15V3" />
+            </svg>
+          </div>
+        </section>
+
+        <section id="view-loading" class="view" hidden aria-hidden="true">
+          <article class="card loading-card">
+            <div class="loading-head">
+              <span class="spinner" aria-hidden="true"></span>
+              <div class="loading-info">
+                <strong id="loading-title">正在解析链接</strong>
+                <span id="loading-sub" class="loading-sub">正在识别推文 ID…</span>
+              </div>
+              <span id="loading-time" class="loading-time">0.0s</span>
+            </div>
+            <div class="bar thin" role="progressbar" aria-label="解析进度">
+              <div id="loading-fill" class="fill indeterminate"></div>
+            </div>
+            <ol class="steps" id="loading-steps" aria-label="解析步骤">
+              <li class="step active" data-step="0"><span class="step-dot"></span><span>识别链接</span></li>
+              <li class="step" data-step="1"><span class="step-dot"></span><span>解析推文</span></li>
+              <li class="step" data-step="2"><span class="step-dot"></span><span>准备选项</span></li>
+            </ol>
+            <div class="loading-foot">
+              <button id="cancel-resolve" class="btn ghost sm" type="button" data-tip="取消当前解析，不影响已开始的下载">取消解析</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-error" class="view" hidden>
+          <div class="alert" role="alert">
+            <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5M12 16h.01" />
+            </svg>
+            <div class="alert-body">
+              <strong id="error-title">解析失败</strong>
+              <p id="error-text"></p>
+              <div class="alert-actions">
+                <button id="retry" class="btn ghost sm" type="button">重试</button>
+                <button id="error-open" class="btn ghost sm" type="button" hidden>打开原链接</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-preview" class="view" hidden>
+          <article class="card preview-card">
+            <div class="poster-wrap">
+              <img id="poster" class="poster" alt="" referrerpolicy="no-referrer" />
+              <div id="poster-empty" class="poster-empty" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                  <path d="M10 9.2l4.6 2.8L10 14.8z" />
+                </svg>
+              </div>
+              <div class="poster-chips">
+                <span class="chip dark" id="kind-chip" hidden>GIF</span>
+                <span class="chip dark" id="duration-chip" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  <span id="duration-text"></span>
+                </span>
+              </div>
+            </div>
+            <div class="preview-body">
+              <div id="media-tabs" class="media-tabs" role="tablist" aria-label="选择视频" hidden></div>
+              <div class="meta">
+                <span class="avatar-wrap">
+                  <img id="avatar" class="avatar" alt="" referrerpolicy="no-referrer" />
+                  <span id="avatar-fallback" class="avatar avatar-fallback" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" /></svg>
+                  </span>
+                </span>
+                <div class="meta-text">
+                  <strong id="author-name"></strong>
+                  <span id="author-handle"></span>
+                </div>
+                <button id="open-tweet" class="icon-btn sm" type="button" aria-label="打开原推文" data-tip="打开原推文">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 4h6v6" />
+                    <path d="M20 4l-9 9" />
+                    <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+                  </svg>
+                </button>
+              </div>
+              <p id="tweet-text" class="tweet-text" hidden></p>
+              <div class="quality-head">
+                <span class="quality-title">清晰度</span>
+                <span id="quality-count" class="muted small"></span>
+              </div>
+              <div id="qualities" class="qualities" role="radiogroup" aria-label="清晰度"></div>
+              <div class="actions">
+                <button id="download" class="btn primary lg grow" type="button" data-tip="后台下载，关闭弹窗不会中断">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M12 15V3" />
+                  </svg>
+                  <span id="download-label">下载</span>
+                </button>
+                <button id="copy" class="btn ghost icon-only lg" type="button" aria-label="复制视频直链" data-tip="复制视频直链">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-progress" class="view" hidden>
+          <article class="card progress-card">
+            <div class="progress-head">
+              <div class="prog-thumb"><img id="prog-thumb" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="prog-info">
+                <div id="prog-name" class="prog-name"></div>
+                <div id="prog-sub" class="prog-sub">正在下载</div>
+              </div>
+              <button id="cancel" class="icon-btn danger" type="button" aria-label="取消下载" data-tip="取消下载；关闭弹窗后下载仍会在后台继续">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+            <div class="bar" role="progressbar" aria-label="下载进度">
+              <div id="fill" class="fill"></div>
+            </div>
+            <div class="progress-stats">
+              <span id="pct" class="pct">0%</span>
+              <span id="progress-detail" class="progress-detail"></span>
+              <span id="eta" class="eta"></span>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-done" class="view" hidden>
+          <article class="card done-card">
+            <div class="done-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg>
+            </div>
+            <h2>下载完成</h2>
+            <p id="done-name" class="done-name"></p>
+            <p id="done-meta" class="done-meta"></p>
+            <div class="done-actions">
+              <button id="open-folder" class="btn primary" type="button" data-tip="在文件管理器中定位文件">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                <span>打开所在文件夹</span>
+              </button>
+              <button id="again" class="btn ghost" type="button">下载其他视频</button>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <section id="history" class="history" hidden>
+        <div class="section-head">
+          <h2>最近下载</h2>
+          <span id="history-count" class="history-count"></span>
+          <button id="clear-history" class="link-btn" type="button" data-tip="清空本地保存的全部下载记录">清空记录</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+
+      <footer class="foot">
+        <span class="foot-path" id="save-hint"></span>
+        <button id="edit-save" class="link-btn" type="button" data-tip="更改保存目录与文件名格式">更改</button>
+      </footer>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

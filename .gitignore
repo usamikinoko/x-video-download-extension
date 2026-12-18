@@ -1,0 +1,33 @@
+# 构建产物
+/build/
+/dist/
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.py[cod]
+.npm/
+.cache/
+
+# 本地密钥与配置
+.env
+.env.*
+!.env.example
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+*.swp
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 工作区辅助文件
+.workbuddy/
+*.miora

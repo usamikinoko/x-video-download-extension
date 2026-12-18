@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "X Video Downloader",
+  "short_name": "X Video",
+  "version": "2.1.0",
+  "description": "下载 X（Twitter）视频与 GIF：自动识别当前推文、选择清晰度、后台下载并实时显示进度。",
+  "minimum_chrome_version": "121",
+  "permissions": ["storage", "downloads", "contextMenus", "activeTab", "clipboardRead"],
+  "host_permissions": [
+    "https://api.fxtwitter.com/*",
+    "https://api.vxtwitter.com/*",
+    "https://cdn.syndication.twimg.com/*",
+    "https://video.twimg.com/*",
+    "https://pbs.twimg.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://t.co/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": ["src/background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "X Video Downloader · 下载 X 视频",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "src/assets/icon16.png",
+      "32": "src/assets/icon32.png",
+      "48": "src/assets/icon48.png",
+      "128": "src/assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "src/assets/icon16.png",
+    "32": "src/assets/icon32.png",
+    "48": "src/assets/icon48.png",
+    "128": "src/assets/icon128.png"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Alt+Shift+X"
+      },
+      "description": "打开 X Video Downloader"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "x-video-downloader@usamikinoko.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
